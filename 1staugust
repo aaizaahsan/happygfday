@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YO to Happy GF Day</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+  svg {
+    height: 100vh;
+    width: 100vw;
+  }
+
+  .yo {
+    opacity: 0;
+    animation: yoFade 4s forwards;
+  }
+  @keyframes yoFade {
+    0% { opacity: 0; }
+    10% { opacity: 1; }
+    50% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  .plant {
+    opacity: 0;
+    animation: plantAppear 2s forwards 4s, sway 5s ease-in-out infinite 4s;
+    transform-origin: bottom center;
+  }
+  @keyframes plantAppear {
+    to { opacity: 1; }
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(3deg); }
+  }
+
+  .petal {
+    animation: pulse 3s ease-in-out infinite 4s;
+    transform-origin: center;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  /* Explosion */
+  .explode g, .explode rect, .explode ellipse {
+    animation: explode 2s forwards;
+  }
+  @keyframes explode {
+    to {
+      transform: translate(var(--dx), var(--dy)) rotate(720deg) scale(0);
+      opacity: 0;
+    }
+  }
+
+  /* Happy text */
+  .happy {
+    opacity: 0;
+    animation: happyFade 2s forwards 14s;
+  }
+  @keyframes happyFade {
+    to { opacity: 1; }
+  }
+
+  /* Confetti */
+  .confetti {
+    position: absolute;
+    width: 6px;
+    height: 12px;
+    background: red;
+    opacity: 0;
+    animation: drop 4s forwards;
+  }
+  @keyframes drop {
+    0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+  }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 200 500">
+  <defs>
+    <radialGradient id="petalGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d9b3ff"/>
+      <stop offset="100%" stop-color="#7b4da3"/>
+    </radialGradient>
+    <linearGradient id="leafGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4caf50"/>
+      <stop offset="100%" stop-color="#2e7d32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- YO -->
+  <text class="yo" x="100" y="250" fill="white" font-size="80" font-family="Arial" text-anchor="middle">YO</text>
+
+  <!-- Plant -->
+  <g class="plant" id="plant" transform="translate(0,60)">
+    <rect style="--dx:0px;--dy:-200px;" x="97" y="100" width="6" height="250" fill="#2f6e4f" rx="3"/>
+    <ellipse style="--dx:-100px;--dy:-50px;" cx="80" cy="320" rx="25" ry="60" fill="url(#leafGradient)" transform="rotate(-30 80 320)"/>
+    <ellipse style="--dx:100px;--dy:-50px;" cx="120" cy="320" rx="25" ry="60" fill="url(#leafGradient)" transform="rotate(30 120 320)"/>
+
+    <g id="flowers">
+      <g>
+        <!-- LAYER 0 -->
+        <ellipse class="petal" style="--dx:60px;--dy:-120px;" cx="118" cy="110" rx="12" ry="6" fill="url(#petalGradient)" transform="rotate(0 118 110)"/>
+        <ellipse class="petal" style="--dx:-60px;--dy:-100px;" cx="105" cy="127" rx="12" ry="6" fill="url(#petalGradient)" transform="rotate(72 105 127)"/>
+        <ellipse class="petal" style="--dx:-80px;--dy:-80px;" cx="82" cy="120" rx="12" ry="6" fill="url(#petalGradient)" transform="rotate(144 82 120)"/>
+        <ellipse class="petal" style="--dx:-20px;--dy:-90px;" cx="82" cy="100" rx="12" ry="6" fill="url(#petalGradient)" transform="rotate(216 82 100)"/>
+        <ellipse class="petal" style="--dx:70px;--dy:-70px;" cx="105" cy="93" rx="12" ry="6" fill="url(#petalGradient)" transform="rotate(288 105 93)"/>
+        <!-- LAYER 1 -->
+        <ellipse class="petal" style="--dx:80px;--dy:-30px;" cx="118" cy="122" rx="12" ry="6" fill="url(#petalGradient)" transform="rotate(25 118 122)"/>
+        <ellipse class="petal" style="--dx:-80px;--dy:-50px;" cx="107" cy="138" rx="12" ry="6" fill="url(#petalGradient)" transform="rotate(97 107 138)"/>
+        <ellipse class="petal" style="--dx:-40px;--dy:-100px;" cx="85" cy="133" rx="12" ry="6" fill="url(#petalGradient)" transform="rotate(169 85 133)"/>
+        <ellipse class="petal" style="--dx:50px;--dy:-60px;" cx="78" cy="114" rx="12" ry="6" fill="url(#petalGradient)" transform="rotate(241 78 114)"/>
+        <ellipse class="petal" style="--dx:20px;--dy:-80px;" cx="97" cy="100" rx="12" ry="6" fill="url(#petalGradient)" transform="rotate(313 97 100)"/>
+        <!-- LAYER 2 -->
+        <ellipse class="petal" style="--dx:30px;--dy:-110px;" cx="118" cy="134" rx="12" ry="6" fill="url(#petalGradient)" transform="rotate(50 118 134)"/>
+        <ellipse class="petal" style="--dx:-50px;--dy:-120px;" cx="108" cy="150" rx="12" ry="6" fill="url(#petalGradient)" transform="rotate(122 108 150)"/>
+        <ellipse class="petal" style="--dx:-70px;--dy:-90px;" cx="86" cy="147" rx="12" ry="6" fill="url(#petalGradient)" transform="rotate(194 86 147)"/>
+        <ellipse class="petal" style="--dx:-20px;--dy:-50px;" cx="76" cy="128" rx="12" ry="6" fill="url(#petalGradient)" transform="rotate(266 76 128)"/>
+        <ellipse class="petal" style="--dx:60px;--dy:-100px;" cx="93" cy="110" rx="12" ry="6" fill="url(#petalGradient)" transform="rotate(338 93 110)"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Final text -->
+  <text class="happy" x="100" y="250" fill="white" font-size="32" font-family="Arial" text-anchor="middle">HAPPY GF DAY :)</text>
+</svg>
+
+<script>
+  // Trigger explosion at 14s
+  setTimeout(() => {
+    document.getElementById('plant').classList.add('explode');
+
+    // Create confetti
+    for (let i = 0; i < 50; i++) {
+      const conf = document.createElement('div');
+      conf.className = 'confetti';
+      conf.style.left = Math.random() * window.innerWidth + 'px';
+      conf.style.top = '-20px';
+      conf.style.background = `hsl(${Math.random()*360},80%,60%)`;
+      conf.style.animationDelay = (Math.random()*0.5)+'s';
+      document.body.appendChild(conf);
+      setTimeout(() => conf.remove(), 4000);
+    }
+  }, 14000);
+</script>
+</body>
+</html>
